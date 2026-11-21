@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
 import './globals.css';
-import { SITE_URL, IS_PUBLIC, absolute } from '@/lib/site';
+import { SITE_URL, IS_PUBLIC, GOATCOUNTER_ENDPOINT, absolute } from '@/lib/site';
 
 export const metadata: Metadata = {
   metadataBase: new URL(`${SITE_URL}/`),
@@ -46,6 +46,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body id="top">
         {children}
         <script type="module" src="/js/site.js" />
+        {IS_PUBLIC && <script data-goatcounter={GOATCOUNTER_ENDPOINT} async src="/js/goatcounter.js" />}
       </body>
     </html>
   );

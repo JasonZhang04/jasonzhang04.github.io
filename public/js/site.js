@@ -98,3 +98,46 @@ if (coursework && coursework.tagName === 'DETAILS') {
   window.addEventListener('hashchange', openIfTargeted);
   openIfTargeted();
 }
+
+// Anonymous visit counting. Public builds load GoatCounter (/js/goatcounter.js), which counts
+// page views by itself; these named events show what visitors open. Nothing is shown on the
+// page, and every call is a no-op when the counter is absent (local builds) or turned off.
+const track = (path, title = '') => {
+  try { if (window.goatcounter && window.goatcounter.count) window.goatcounter.count({ path, title, event: true }); } catch { /* counting must never break the page */ }
+};
+
+// Links that leave the site, and the email address.
+const onLinkClick = (e) => {
+  const a = e.target.closest && e.target.closest('a[href]');
+  if (!a) return;
+  const label = (a.textContent || a.getAttribute('aria-label') || '').replace(/\s+/g, ' ').trim().slice(0, 100);
+  if (a.protocol === 'mailto:') return track('link: email', label);
+  if (a.host === location.host || !/^https?:$/.test(a.protocol)) return;
+  track(`link: ${a.hostname.replace(/^www\./, '')}${a.pathname.replace(/\/$/, '')}`, label);
+};
+document.addEventListener('click', onLinkClick);
+document.addEventListener('auxclick', onLinkClick);
+
+// Opening the coursework list, enlarging a photograph, and copying BibTeX.
+if (coursework && coursework.tagName === 'DETAILS') {
+  coursework.addEventListener('toggle', () => { if (coursework.open) track('open: coursework list'); });
+}
+document.querySelectorAll('[data-photo-dialog]').forEach((link) => {
+  link.addEventListener('click', (e) => { if (!(e.metaKey || e.ctrlKey || e.shiftKey)) track(`open: photo ${link.getAttribute('data-photo-dialog')}`); });
+});
+document.querySelectorAll('[data-copy]').forEach((button) => button.addEventListener('click', () => track('copy: BibTeX')));
+
+// Home-page sections a visitor actually reaches: counted once per visit to the page, after the
+// section has reached the upper 80% of the screen for one second.
+const sections = document.querySelectorAll('main > section[id], main section.wide[id]');
+if (sections.length && 'IntersectionObserver' in window) {
+  const timers = new Map();
+  const seen = new IntersectionObserver((entries) => {
+    for (const { target, isIntersecting } of entries) {
+      clearTimeout(timers.get(target));
+      if (!isIntersecting) continue;
+      timers.set(target, setTimeout(() => { track(`section: ${target.id}`); seen.unobserve(target); }, 1000));
+    }
+  }, { rootMargin: '0px 0px -20% 0px' });
+  sections.forEach((s) => seen.observe(s));
+}

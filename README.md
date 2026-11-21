@@ -94,8 +94,19 @@ vinext renders every page to static HTML at build time. There are no client comp
 |---|---|
 | Geist Sans, Geist Mono, Geist Pixel Square, v1.9.2 of the `geist` package, Latin subsets in `public/fonts/` | [SIL Open Font License 1.1](https://github.com/vercel/geist-font/blob/main/LICENSE.txt), copy in `public/fonts/LICENSE-Geist-OFL.txt` |
 | Preprint abstract in `lib/publications.ts` | CC BY 4.0, as stated on the preprint |
+| GoatCounter counting script `public/js/goatcounter.js`, unmodified `count.v4.js` from gc.zgo.at | ISC, as stated in the file header |
 
 All pixel art is original and hand-coded for this site. Files in `reference_style/` are style references only. Nothing from them is used in the build or copied into the art, and the CraftPix archives there carry their own [license terms](https://craftpix.net/file-licenses/), so do not publish that folder.
+
+## Visit counts
+
+The live site counts visits anonymously with [GoatCounter](https://www.goatcounter.com). It sets no cookies and stores no IP addresses or personal data, and nothing about it appears on the page.
+
+- **Dashboard:** https://jzchenjia04.goatcounter.com, behind your GoatCounter login. Keep "allow public viewing" and the visitor counter turned off in its settings so the numbers stay private.
+- **What it records:** page views, where visitors came from, and named events. Events are `link: <site>` for outbound links, `link: email`, `open: coursework list`, `open: photo <id>`, `copy: BibTeX`, and `section: <id>` once a visitor has spent a second on a home-page section.
+- **Where it lives:** the endpoint is `GOATCOUNTER_ENDPOINT` in `lib/site.ts`, the script tag is in `app/layout.tsx`, and the events are at the end of `public/js/site.js`. Only public builds, those with `SITE_URL` set, load the counter.
+- **Skipping your own visits:** open https://jasonzhang04.github.io/#toggle-goatcounter once in each browser you use, including your phone. An alert confirms counting is off for that browser. Opening the same link again turns it back on. Clearing that browser's site data also turns it back on.
+- **Removing it:** delete the script tag in `app/layout.tsx`. The event code does nothing without it.
 
 ## Publishing with GitHub Pages
 
