@@ -19,7 +19,13 @@ export const photographs: Photo[] = [
     id: 'forever-hoop', title: 'Forever Hoop', src: '/photos/forever-hoop.jpg', small: '/photos/forever-hoop-800.jpg',
     width: 2000, height: 1333,
     alt: 'Black-and-white night photograph of an empty basketball court behind a chain-link fence, with one person sitting in a folding chair at the far side.',
-    layout: 'left',
+    layout: 'pair',
+  },
+  {
+    id: 'shoot-for-the-star', title: 'Shoot for the Star', src: '/photos/shoot-for-the-star.jpg', small: '/photos/shoot-for-the-star-800.jpg',
+    width: 1333, height: 2000,
+    alt: 'Black-and-white night photograph, taken through a chain-link fence, of a person reaching up toward a basketball hoop on an outdoor court.',
+    layout: 'pair',
   },
   {
     id: 'bei-ying', title: 'Bèi Yǐng', src: '/photos/bei-ying.jpg', small: '/photos/bei-ying-800.jpg',
@@ -43,7 +49,13 @@ export const photographs: Photo[] = [
     id: 'twin', title: 'Twin', src: '/photos/twin.jpg', small: '/photos/twin-800.jpg',
     width: 1467, height: 2000,
     alt: 'Two empty park benches beside a path at dusk, seen through dark overhanging leaves and branches.',
-    layout: 'portrait',
+    layout: 'pair',
+  },
+  {
+    id: 'still-hanging', title: 'Still Hanging', src: '/photos/still-hanging.jpg', small: '/photos/still-hanging-800.jpg',
+    width: 1502, height: 2000,
+    alt: 'A pair of sneakers hanging by their laces from an overhead wire against a pale blue sky.',
+    layout: 'pair',
   },
   {
     id: 'dusk', title: 'Dusk', src: '/photos/dusk.jpg', small: '/photos/dusk-800.jpg',
@@ -55,6 +67,24 @@ export const photographs: Photo[] = [
     id: 'orange-v-s-blue', title: 'Orange v.s. Blue', src: '/photos/orange-v-s-blue.jpg', small: '/photos/orange-v-s-blue-800.jpg',
     width: 2000, height: 1333,
     alt: 'The corner of a brick building with an ornate cornice glowing orange in low sunlight against a clear blue sky.',
+    layout: 'pair',
+  },
+  {
+    id: 'graffiti-alley', title: 'Graffiti Alley', src: '/photos/graffiti-alley.jpg', small: '/photos/graffiti-alley-800.jpg',
+    width: 2000, height: 948,
+    alt: 'An alley whose walls are covered in colorful graffiti, with a dark SUV parked beside a utility pole and a man in dark clothes walking past an iron fence.',
+    layout: 'wide',
+  },
+  {
+    id: 'm-or-w', title: 'M or W?', src: '/photos/m-or-w.jpg', small: '/photos/m-or-w-800.jpg',
+    width: 2000, height: 1333,
+    alt: 'A pink zigzag painted on dark, paint-spattered pavement beside a curb streaked with red and white paint.',
+    layout: 'pair',
+  },
+  {
+    id: 'red-n-blue', title: 'Red n Blue', src: '/photos/red-n-blue.jpg', small: '/photos/red-n-blue-800.jpg',
+    width: 1333, height: 2000,
+    alt: 'An open wrought-iron gate with curling decorations over a blue-tinted manhole cover, on pavement sprayed with red paint.',
     layout: 'pair',
   },
   {

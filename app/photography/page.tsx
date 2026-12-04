@@ -8,7 +8,7 @@ import { photographs, type Photo } from '@/lib/photography';
 import { absolute } from '@/lib/site';
 export const metadata: Metadata = {
   title: 'Photography | Chenjia Zhang',
-  description: 'A selection of photographs by Chenjia Zhang, including Noir, Forever Hoop, Kyoto Time, Dusk, and Shenandoah.',
+  description: 'A selection of photographs by Chenjia Zhang, including Noir, Forever Hoop, Kyoto Time, Graffiti Alley, and Shenandoah.',
   openGraph: {
     title: 'Photography | Chenjia Zhang',
     description: 'A selection of photographs by Chenjia Zhang.',
@@ -45,7 +45,7 @@ export default function PhotographyPage() {
           <p className="gallery-subtitle">Light, place, and the spaces between.</p>
         </div>
         <div className="gallery-note">
-          <p>Photographs by Chenjia Zhang<br />Mostly black &amp; white, some color</p>
+          <p>Photographs by Chenjia Zhang<br />Black &amp; white, and color</p>
           <a className="text-link" href="#noir">View the collection <PixelIcon name="arrow-down" /></a>
         </div>
       </section>
